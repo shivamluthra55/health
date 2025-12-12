@@ -1,0 +1,179 @@
+from functools import reduce
+
+# List Comprehension
+squares = [x**2 for x in range(10)]               # [0, 1, 4, ..., 81]
+evens = [x for x in range(20) if x % 2 == 0]      # [0, 2, 4, ..., 18]
+
+# map(), filter(), reduce()
+nums = [1, 2, 3, 4, 5]
+mapped = list(map(lambda x: x * 2, nums))         # [2, 4, 6, 8, 10]
+filtered = list(filter(lambda x: x % 2 == 0, nums)) # [2, 4]
+reduced = reduce(lambda x, y: x + y, nums)        # 15
+
+# Two-Dimensional List (Matrix)
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+print("2D Matrix:")
+for row in matrix:
+    print(' '.join(str(val) for val in row))
+
+# Jagged List (Irregular Rows)
+jagged = [
+    [10, 20],
+    [30, 40, 50],
+    [60]
+]
+print("\nJagged List:")
+for row in jagged:
+    print(' '.join(str(val) for val in row))
+
+
+    
+🧵 String Introduction
+# Creating strings
+s1 = 'Hello'
+s2 = "World"
+s3 = '''Triple quoted string'''
+s4 = "Line1\nLine2"
+
+# Indexing
+print(s1[0])     # 'H'
+print(s1[-1])    # 'o'
+
+# Slicing
+print(s1[1:4])   # 'ell'
+print(s1[:3])    # 'Hel'
+print(s1[::-1])  # 'olleH' (reverse)
+
+📏 Alignment & Padding
+name = "Shivam"
+print(name.center(10, '*'))  # '**Shivam**'
+print(name.ljust(10, '-'))   # 'Shivam----'
+print(name.rjust(10, '-'))   # '----Shivam'
+print(name.zfill(8))         # '00Shivam'
+
+🔍 Searching & Counting
+msg = "banana"
+print(msg.find('a'))       # 1
+print(msg.rfind('a'))      # 5
+print(msg.index('n'))      # 2
+print(msg.count('a'))      # 3
+print(msg.startswith('ba'))# True
+print(msg.endswith('na'))  # True
+
+🧪 Validation
+x = "Python3"
+print(x.isalnum())   # True
+print(x.isalpha())   # False
+print("123".isdigit()) # True
+print("abc".islower()) # True
+print("ABC".isupper()) # True
+print("   ".isspace()) # True
+
+
+🧹 Modification
+line = "  Hello, Shivam!  "
+print(line.strip())        # 'Hello, Shivam!'
+print(line.lstrip())       # 'Hello, Shivam!  '
+print(line.rstrip())       # '  Hello, Shivam!'
+print(line.replace("Shivam", "Coder"))  # '  Hello, Coder!  '
+print("apple,banana,mango".split(','))  # ['apple', 'banana', 'mango']
+print("-".join(["2025", "10", "25"]))   # '2025-10-25'
+
+
+🧬 Encoding & Formatting
+msg = "Hello"
+print(msg.encode())  # b'Hello'
+
+name = "Shivam"
+age = 20
+print("My name is {} and I am {} years old.".format(name, age))
+# 'My name is Shivam and I am 20 years old.'
+
+
+
+
+🧠 String Comprehension
+# Extract vowels from a string
+text = "comprehension"
+vowels = ''.join([ch for ch in text if ch in 'aeiou'])
+print(vowels)  # 'oeeio'
+
+# First letters of words containing 'a'
+words = ["apple", "banana", "cherry", "kiwi"]
+result = ''.join([w[0] for w in words if 'a' in w])
+print(result)  # 'ab'
+
+
+
+📚 Relative Properties
+# Length
+print(len("Shivam"))  # 6
+
+# Comparison
+print("apple" == "Apple")  # False
+print("abc" < "bcd")       # True (lexicographical)
+
+# Membership
+print('a' in "banana")     # True
+
+# Concatenation
+print("Hello " + "World")  # 'Hello World'
+
+# Repetition
+print("ha" * 3)            # 'hahaha'
+
+# Sample string
+s = " Hello, Shivam! "
+
+# 🔍 Inspection
+print(len(s))               # Length of string
+print(s.isalpha())          # Only alphabets?
+print(s.isdigit())          # Only digits?
+print(s.isalnum())          # Alphanumeric?
+print(s.isspace())          # Only whitespace?
+print(s.islower())          # All lowercase?
+print(s.isupper())          # All uppercase?
+print(s.startswith("He"))   # Starts with?
+print(s.endswith("!"))      # Ends with?
+
+# 🔤 Case conversion
+print(s.lower())            # To lowercase
+print(s.upper())            # To uppercase
+print(s.title())            # First letter caps
+print(s.capitalize())       # First char caps
+print(s.swapcase())         # Swap cases
+
+# ✂️ Trimming and replacing
+print(s.strip())            # Remove outer spaces
+print(s.lstrip())           # Remove left spaces
+print(s.rstrip())           # Remove right spaces
+print(s.replace("Shivam", "Coder"))  # Replace text
+
+# 🔎 Searching
+print(s.find("Shivam"))     # First index of substring
+print(s.rfind("l"))         # Last index of substring
+print(s.index("Shivam"))    # Like find, but error if not found
+print(s.count("l"))         # Count occurrences
+
+# 🔗 Joining and splitting
+words = ["Hello", "Shivam"]
+print(" ".join(words))      # Join with space
+print(s.split())            # Split by space
+print(s.split(","))         # Split by comma
+print(s.partition(","))     # Split into 3 parts (before, sep, after)
+
+# 🧩 Alignment and padding
+print(s.center(30, "-"))    # Center with padding
+print(s.ljust(20, "*"))     # Left justify
+print(s.rjust(20, "*"))     # Right justify
+print(s.zfill(10))          # Pad with zeros
+
+# 🧪 Testing and formatting
+print(s.isnumeric())        # Only numeric?
+print(s.isdecimal())        # Only decimal?
+print(s.isidentifier())     # Valid variable name?
+print(f"Welcome, {s.strip()}")  # f-string formatting

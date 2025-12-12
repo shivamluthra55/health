@@ -1,0 +1,3 @@
+What color is the sky?|blue
+How many legs does a spider have?|8
+What is 2 + 2?|4
